@@ -31,6 +31,9 @@ namespace SwitchThemes.Common.Patching
 
         private QuickBntx bntx = null;
 
+        // Names of the bntx textures replaced by PatchBntxTexture, used by KeepAppletIconColors
+        private readonly List<string> ReplacedIcons = new List<string>();
+
         public SzsPatcher(SarcData s)
         {
             Sarc = s;
@@ -186,6 +189,10 @@ namespace SwitchThemes.Common.Patching
                    new Tuple<string, uint>("RdtIcoCtrl_00^s", 0x5050505), new Tuple<string, uint>("RdtIcoCtrl_01^s", 0x5050505),
                    new Tuple<string, uint>("RdtIcoCtrl_02^s", 0x5050505), new Tuple<string, uint>("RdtIcoPwrForm^s", 0x5050505));
 
+            // Only the icons replaced by the theme, the stock ones are single channel BC4 textures
+            if (PartName == CommonInfo.PartHome && Patch.KeepAppletIconColors)
+                PatchBntxTextureAttribs(ReplacedIcons.Select(x => new Tuple<string, uint>(x, 0x5040302)).ToArray());
+
             // Apply patches. The order here matters.
 
             // First home menu fixes. These are applied early so later patches from the json can override them
@@ -231,6 +238,7 @@ namespace SwitchThemes.Common.Patching
                 q.ReplaceTex(texName, DDS);
                 if (TexFlag != 0xFFFFFFFF)
                     q.FindTex(texName).ChannelTypes = (int)TexFlag;
+                ReplacedIcons.Add(texName);
                 return true;
             }
             return false;

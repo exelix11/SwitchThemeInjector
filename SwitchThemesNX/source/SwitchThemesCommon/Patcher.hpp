@@ -61,6 +61,9 @@ namespace SwitchThemesCommon
 
 		void Initialize();
 
+		// Names of the bntx textures replaced by PatchBntxTexture, used by KeepAppletIconColors
+		std::vector<std::string> replacedIcons;
+
 		QuickBntx* bntx = nullptr;
 		QuickBntx& OpenBntx();
 		void SaveBntx();

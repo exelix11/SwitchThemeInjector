@@ -120,20 +120,20 @@ namespace NxThemeTool
                 {
                     var texName = texture.NxThemeName;
 
-                    if (Theme.Extra.ContainsKey(texName + ".dds"))
-                    {
-                        if (!patcher.PatchAppletIcon2(Theme.Extra[texName + ".dds"], texture))
-                        {                           
-                            result.Err(texName, "Failed to patch texture.");
-                        }
-                        else
-                        {
-                            hasImage = true;
-                        }
-                    }
-                    else if (Theme.Extra.ContainsKey(texName + ".png"))
+                    if (!Theme.Extra.TryGetValue(texName, out var image))
+                        continue;
+
+                    if (ImageUtil.DetectFormat(image) != ImageFormat.Dds)
                     {
                         result.Err(texName, "This tool can apply only DDS images");
+                    }
+                    else if (!patcher.PatchAppletIcon2(image, texture))
+                    {
+                        result.Err(texName, "Failed to patch texture.");
+                    }
+                    else
+                    {
+                        hasImage = true;
                     }
                 }
             }

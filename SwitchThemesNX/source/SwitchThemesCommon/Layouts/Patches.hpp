@@ -129,6 +129,8 @@ struct LayoutPatch
 	std::vector<LayoutFilePatch> Files;
 	std::vector<AnimFilePatch> Anims;
 	bool PatchAppletColorAttrib = false;
+	// See details in the C# definition
+	bool KeepAppletIconColors = false;
 	std::string ID;
 	bool HideOnlineBtn;
 
