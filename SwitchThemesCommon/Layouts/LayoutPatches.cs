@@ -37,6 +37,10 @@ namespace SwitchThemes.Common
 		
 		[Obsolete("Editing C_W in the usd panes is a better way of achieving this")]
 		public bool PatchAppletColorAttrib = false;
+
+		// Opt-in: the home menu icons replaced by the theme keep the RGBA channels of their own texture instead of being an alpha mask tinted by the layout.
+		// The layout should also neutralize the tint of those icons (C_W 0,0,0,0 and black/white material colors)
+		public bool KeepAppletIconColors = false;
 		
 		public LayoutFilePatch[] Files;
 		public AnimFilePatch[] Anims;

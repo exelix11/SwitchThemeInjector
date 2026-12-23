@@ -134,6 +134,7 @@ void from_json(const json& j, LayoutPatch& p) {
 	get_if(Files);
 	get_if(Anims);
 	get_if(PatchAppletColorAttrib);
+	get_if(KeepAppletIconColors);
 	get_if(ID);
 	get_if_else(HideOnlineBtn, true);
 	get_if_s("Ready8X", p.Obsolete_Ready8X);

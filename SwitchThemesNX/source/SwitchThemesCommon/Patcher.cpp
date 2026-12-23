@@ -222,6 +222,15 @@ bool SzsPatcher::PatchLayouts(const LayoutPatch& original_patch, const string& p
 			{"RdtIcoPwrForm^s",      0x2000000},
 			});
 
+	// Only the icons replaced by the theme, the stock ones are single channel BC4 textures
+	if (partName == "home" && patch.KeepAppletIconColors)
+	{
+		vector<BntxTexAttribPatch> attribs;
+		for (const auto& name : replacedIcons)
+			attribs.push_back({ name, 0x5040302 });
+		PatchBntxTextureAttribs(attribs);
+	}
+
 	// Apply patches. The order here matters.
 
 	// First home menu fixes. These are applied early so later patches from the json can override them
@@ -329,6 +338,7 @@ bool SzsPatcher::PatchBntxTexture(const vector<u8>& DDS, const vector<string>& t
 			q.ReplaceTex(texName, dds);
 			if (ChannelData != 0xFFFFFFFF)
 				q.FindTex(texName)->ChannelTypes = ChannelData;
+			replacedIcons.push_back(texName);
 			return true;
 		}
 	}
